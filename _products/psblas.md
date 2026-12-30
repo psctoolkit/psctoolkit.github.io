@@ -164,11 +164,12 @@ If you do not specifye `--with-prefix` the usual default of `/usr` applies.
 
 This version of PSBLAS incorporates into a single package three
 entities that were previously separated:
+
 | Library |                    |
 |---------|--------------------|
 | PSBLAS  | the base library   |
 | PSBLAS-EXT | a library providing additional storage formats for matrices and vectors |
-| SPGPU      | a package of kernels for NVIDIA GPUs originally written by Davide Barbieri and Salvatore Filippone; see the license file [cuda/License-spgpu.md](cuda/License-spgpu.md) |
+| SPGPU      | a package of kernels for NVIDIA GPUs originally written by Davide Barbieri and Salvatore Filippone; see the license file [cuda/License-spgpu.md](https://github.com/sfilippone/psblas3/blob/maint-3.9/cuda/License-spgpu.md) |
 
 Moreover, the module and library previously called psb_krylov are now called
 psb_linsolve, but their usage is otherwise unchanged.								
@@ -276,10 +277,10 @@ The files will be organized into the lib, include, and modules subdirectories wi
 ## Documentation
 
 Further information on installation and configuration can be found in the documentation.
-See [docs/psblas-3.9.pdf](docs/psblas-3.9.pdf); an HTML version of the same document is
+See [docs/psblas-3.9.pdf](https://github.com/sfilippone/psblas3/blob/maint-3.9/docs/psblas-3.9.pdf); an HTML version of the same document is
 available in docs/html. Please consult the sample programs, especially
-- [test/pdegen/psb_s_pde2d.F90](test/pdegen/psb_s_pde2d.F90) [test/pdegen/psb_d_pde2d.F90](test/pdegen/psb_d_pde2d.F90)
-- [test/pdegen/psb_s_pde2d.F90](test/pdegen/psb_s_pde3d.F90) [test/pdegen/psb_d_pde2d.F90](test/pdegens/psb_d_pde3d.F90)
+- [test/pdegen/psb_s_pde2d.F90](https://github.com/sfilippone/psblas3/blob/maint-3.9/test/pdegen/psb_s_pde2d.F90) [test/pdegen/psb_d_pde2d.F90](https://github.com/sfilippone/psblas3/blob/maint-3.9/test/pdegen/psb_d_pde2d.F90)
+- [test/pdegen/psb_s_pde2d.F90](https://github.com/sfilippone/psblas3/blob/maint-3.9/test/pdegen/psb_s_pde3d.F90) [test/pdegen/psb_d_pde2d.F90](https://github.com/sfilippone/psblas3/blob/maint-3.9/test/pdegens/psb_d_pde3d.F90)
 
 which contain examples for the solution of linear systems obtained by the discretization of a generic second-order differential equation in two:
 ```math
@@ -303,7 +304,7 @@ dimensions on the unit square/cube with Dirichlet boundary conditions.
 
 ### Utilities
 
-The [test/util](test/util) directory contains some utilities to convert to/from
+The [test/util](https://github.com/sfilippone/psblas3/blob/maint-3.9/test/util) directory contains some utilities to convert to/from
 Harwell-Boeing and MatrixMarket file formats.
 
 ## TODO and bugs
