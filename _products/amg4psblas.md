@@ -39,6 +39,7 @@ Library releases for AGM4PSBLAS.
 
 |Release | Date | Sources                        | Documentation             | Works with |
 |--------|------|--------------------------------|---------------------------| -----------|
+| Version 1.2.1 | December 30, 2026 | [![ZIP](/img/zipicon.png){:height="24px" width="24px"}](https://github.com/sfilippone/amg4psblas/archive/refs/tags/v1.2.1.zip) [![Archive](/img/archiveicon.png){:height="24px" width="24px"}](https://github.com/sfilippone/amg4psblas/archive/refs/tags/v1.2.1.tar.gz) | [![PDF](/img/pdficon.png){:height="24px" width="24px"}](https://psctoolkit.github.io/amg4psblasguide/amg4psblas_1.2.1-guide.pdf){:target="_blank"} | PSBLAS 3.9.1 |
 | Version 1.2.0-1 | April 10, 2026 | [![ZIP](/img/zipicon.png){:height="24px" width="24px"}](https://github.com/sfilippone/amg4psblas/archive/refs/tags/v1.2.0-1.zip) [![Archive](/img/archiveicon.png){:height="24px" width="24px"}](https://github.com/sfilippone/amg4psblas/archive/refs/tags/v1.2.0-1.tar.gz) | [![PDF](/img/pdficon.png){:height="24px" width="24px"}](https://psctoolkit.github.io/amg4psblasguide/amg4psblas_1.2-guide.pdf){:target="_blank"} | PSBLAS 3.9.0-1 |
 | Version 1.2.0 | December 23, 2025 | [![ZIP](/img/zipicon.png){:height="24px" width="24px"}](https://github.com/sfilippone/amg4psblas/archive/refs/tags/v1.2.0.zip) [![Archive](/img/archiveicon.png){:height="24px" width="24px"}](https://github.com/sfilippone/amg4psblas/archive/refs/tags/v1.2.0.tar.gz) | [![PDF](/img/pdficon.png){:height="24px" width="24px"}](https://psctoolkit.github.io/amg4psblasguide/amg4psblas_1.2-guide.pdf){:target="_blank"} | PSBLAS 3.9.0 |
 | Version 1.2-rc3 | July 23, 2025 | [![ZIP](/img/zipicon.png){:height="24px" width="24px"}](https://github.com/sfilippone/amg4psblas/archive/refs/tags/v1.2.0-rc3.zip)  [![Archive](/img/archiveicon.png){:height="24px" width="24px"}](https://github.com/sfilippone/amg4psblas/archive/refs/tags/v1.2.0-rc3.tar.gz)  | [![PDF](/img/pdficon.png){:height="24px" width="24px"}](https://psctoolkit.github.io/amg4psblasguide/amg4psblas_1.2-guide-rc3.pdf){:target="_blank"} | PSBLAS 3.9-rc3 |
@@ -143,20 +144,9 @@ available for AMG4PSBLAS either and the operation will be purely on CPU/MPI. See
   Among them you have the possibility of running PSBLAS+AMG4PSBLAS on some test problems
   to become familiar with using the software.
 ## MPI and Compilers
- The library has been successfully compiled and tested with the same  compilers
- and MPI implementations as PSBLAS 3.9, which include:
- - MPICH 4.2.3, 4.3.0, 4.3.2
- - OpenMPI 4.1.8. 5.0.7, 5.0.8, 5.0.9
- 
- combined with
- 
- - GNU compilers 10.5.0, 11.5.0, 12.5.0, 13.3.0, 14.2.0 14.3.0, 15.2.0
- - LLVM  20.1.0 and 21.1.0 (except OpenMPI 4.1.8 which does not build with LLVM)
- 
- Moreover, it has been tested with the Intel OneAPI toolchain versions 2025.2 and 2025.3
 
- As of this release, the NVIDIA compiler 25.7 fails to handle our code.
- Cray, IBM and NAg compilers have been used for testing in the past, but not on this version.
+  AMG4PSBLAS has been compiled succesfully with all the compilers supported by PSBLAS;
+  for a complete list see the [PSBLAS documentation ](https://github.com/sfilippone/psblas/).
 
 ## TODO and bugs
  
@@ -173,9 +163,11 @@ available for AMG4PSBLAS either and the operation will be purely on CPU/MPI. See
 
 **Contributors** (_roughly reverse cronological order_):
 
+- Simone     Staccone  
+- Federica   Montesano 
 - Luca       Pepè Sciarria
 - Andrea     Di Iorio
-- Ambra	    Abdullahi Hassan
+- Ambra      Abdullahi Hassan
 - Alfredo    Buttari
 
 License

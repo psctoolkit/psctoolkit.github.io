@@ -26,6 +26,7 @@ Library releases for PSBLAS.
 
 |Release | Date | Sources                        | Documentation             |
 |--------|------|--------------------------------|---------------------------|
+| Version 3.9.1 | December 30, 2026 | [![ZIP](/img/zipicon.png){:height="24px" width="24px"}](https://github.com/sfilippone/psblas3/archive/refs/tags/v3.9.1.zip) [![Archive](/img/archiveicon.png){:height="24px" width="24px"}](https://github.com/sfilippone/psblas3/archive/refs/tags/v3.9.1.tar.gz) | [![PDF](/img/pdficon.png){:height="24px" width="24px"}](/psblasguide/psblas-3.9.1.pdf){:target="_blank"} | 
 | Version 3.9.0-1 | April 8, 2026 | [![ZIP](/img/zipicon.png){:height="24px" width="24px"}](https://github.com/sfilippone/psblas3/archive/refs/tags/v3.9.0-1.zip) [![Archive](/img/archiveicon.png){:height="24px" width="24px"}](https://github.com/sfilippone/psblas3/archive/refs/tags/v3.9.0-1.tar.gz) | [![PDF](/img/pdficon.png){:height="24px" width="24px"}](/psblasguide/psblas-3.9.pdf){:target="_blank"} |
 | Version 3.9.0 | December 23, 2025 | [![ZIP](/img/zipicon.png){:height="24px" width="24px"}](https://github.com/sfilippone/psblas3/archive/refs/tags/v3.9.0.zip) [![Archive](/img/archiveicon.png){:height="24px" width="24px"}](https://github.com/sfilippone/psblas3/archive/refs/tags/v3.9.0.tar.gz) | [![PDF](/img/pdficon.png){:height="24px" width="24px"}](/psblasguide/psblas-3.9.pdf){:target="_blank"} |
 | Version 3.9-RC3 | July 23, 2025 | [![ZIP](/img/zipicon.png){:height="24px" width="24px"}](https://github.com/sfilippone/psblas3/archive/refs/tags/v3.9.0-rc3.zip) [![Archive](/img/archiveicon.png){:height="24px" width="24px"}](https://github.com/sfilippone/psblas3/archive/refs/tags/v3.9.0-rc3.tar.gz) | [![PDF](/img/pdficon.png){:height="24px" width="24px"}](/psblasguide/psblas-3.9-rc3.pdf){:target="_blank"} |
@@ -102,6 +103,9 @@ The main reference for the serial sparse BLAS is:
    - `--with-cudadir=<path>`   to specify the CUDA toolkit location
    - `--with-cudacc=XX,YY,ZZ`  to specify a list of target CCs (compute
    								  capabilities).
+   - `--with-cuda-aware-mpi=auto|force|no` to use a CUDA-aware of MPI if available;
+									default `auto` 
+
    CUDA versions have specific compatibility requirements;
    for example:
      - CUDA version 11.8 supports GNU compilers up to version 11
@@ -121,8 +125,8 @@ the paths with `--with-libs`, or explicitly specifying the names in
 > Please note that a common way for the configure script
 > to fail is to specify inconsistent MPI vs. plain compilers, either
 > directly or indirectly via environment variables; e.g. specifying the
-> Intel compiler with `FC=ifort` while at the same time having an 
-> `MPIFC=mpif90` which points to GNU Fortran. 
+> Intel compiler with `FC=ifx` while at the same time having an 
+> `MPIFC=mpifort` which points to GNU Fortran. 
 
 >[!TIP]
 > The best way to avoid this
@@ -133,7 +137,7 @@ the paths with `--with-libs`, or explicitly specifying the names in
 > module load gcc/14.2.0 openmpi/5.0.8
 > ```
 > This will delegate to the modules setup to make sure that the version of
-> openmpi in use is the one compiled with the gnu46 compilers. After the
+> openmpi in use is the one compiled with the gnu compilers. After the
 > configure script has completed you can always tweak the Make.inc file
 > yourself.
 
@@ -228,7 +232,7 @@ To build with CUDA enabled:
 ```
 cmake -DPSB_BUILD_CUDA=ON ..
 ```
-The compilation then proceed as before through make
+The compilation then proceeds as before through make
 When this flag is active, CMake will search for the CUDAToolkit, enable the CUDA language, and define necessary macros such as PSB_HAVE_CUDA.
 
 ### Customizing Integer Sizes
@@ -246,20 +250,29 @@ make install
 The files will be organized into the lib, include, and modules subdirectories within the installation prefix, same as the configure build.
 ## MPI and Compilers
  The library has been successfully compiled and tested with multiple compilers
- and MPI implementations; this release has been successfully tested with:
- - MPICH 4.2.3, 4.3.0, 4.3.2
- - OpenMPI 4.1.8. 5.0.7, 5.0.8, 5.0.9
- 
- combined with
- 
- - GNU compilers 10.5.0, 11.5.0, 12.5.0, 13.3.0, 14.2.0 14.3.0, 15.2.0
- - LLVM  20.1.0 and 21.1.0 (except OpenMPI 4.1.8 which does not build with LLVM)
- 
- Moreover, it has been tested with the Intel OneAPI toolchain versions 2025.2 and 2025.3
+ and MPI implementations.
 
- As of this release, the NVIDIA compiler 25.7 fails to handle our code.
- Cray, IBM and NAg compilers have been used for testing in the past, but not on this version.
- 			   
+ | Compiler  |  Version  |      mpich |      openmpi |
+ |-----------|-----------|------------|--------------|
+ | gnu       | 11.4.0          |                   | 4.1.5        |
+ |           | 12.3.0 13.2.0   | 4.2.2  | 4.1.5 4.1.6 5.0.5 |
+ |           | 12.5.0 13.3.0 14.3.0 14.4.0 15.2.0 15.3.0 | 4.3.0, 4.3.2, 5.0.2| 4.1.8, 5.0.6, 5.0.8, 5.0.9, 5.0.10, 5.0.11 |
+ |           | 16.2.0          | 4.3.0 4.3.2 5.0.2 | 4.1.8 5.0.11                          |
+ | llvm      | 20.1.0          | 5.0.2             | 5.0.6 5.0.10 5.0.11                   |
+ |           | 20.1.8          |                   | 5.0.8                                 |
+ |           | 21.1.0 22.1.8   | 4.3.0 4.3.0 5.0.2 | 5.0.6 5.0.8 5.0.9 5.0.10 5.0.11       |
+ |           | 23.1.3          | 4.3.0 4.3.0 5.0.2 | 4.1.8 5.0.6 5.0.8 5.0.9 5.0.10 5.0.11 |
+ | Intel  OneAPI | 2025.3  2026.1 2026.2 2026.3       |  |  |
+ | NVIDIA NVHPC  | 26.11ng-beta |  |  |
+
+ The Intel OneAPI and NVIDIA compilers were mostly tested using their own implementation of MPI; some versions of the Intel compiler were also tested with OpenMPI 5.0.10.
+
+ The CUDA part of the library has been tested with the GCC compilers and CUDA versions
+ 11.8, 12.2, 12.8, 13.3.
+ 
+ Other combinations of compiler/MPI/CUDA implementations may also work. 
+ Cray, IBM and NAg compilers have been used for testing in the past, but not recently.
+      
 ## Documentation
 
 Further information on installation and configuration can be found in the documentation.
@@ -306,10 +319,12 @@ Harwell-Boeing and MatrixMarket file formats.
 
 ## The PSBLAS team. 
 **Project lead:**
-Salvatore Filippone
+Salvatore Filippone   (University of Rome Tor Vergata and IAC-CNR, IT)
 
 **Contributors** (_roughly reverse cronological order_):
 
+- Simone     Staccone  
+- Federica   Montesano 
 - Fabio      Durastante
 - Luca       Pepè Sciarria
 - Theophane  Loloum
@@ -328,6 +343,7 @@ Salvatore Filippone
 - Fabio      Cerioni
 - Stefano    Maiolatesi
 - Dario      Pascucci
+
 
 # For versions prior to 3.9
 
